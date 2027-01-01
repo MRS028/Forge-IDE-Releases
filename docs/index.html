@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge IDE: run all your bots from one window</title>
+<meta name="description" content="Forge IDE is a free, lightweight code editor for Python and Go on Windows 11. Write, run, watch, debug and test many programs at once.">
+<link rel="canonical" href="https://mrs028.github.io/Forge-IDE-Releases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forge IDE">
+<meta property="og:description" content="A free, lightweight code editor for Python and Go on Windows 11, made for running many bots at once.">
+<meta property="og:url" content="https://mrs028.github.io/Forge-IDE-Releases/">
+<meta property="og:image" content="https://mrs028.github.io/Forge-IDE-Releases/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2229">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#download">Skip to the download</a>
+
+<header class="hero" id="top">
+  <canvas class="heat" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="wrap bar" aria-label="Page">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">Forge IDE</a>
+    <div class="links">
+      <a href="#bots">Bots</a>
+      <a href="#tools">Tools</a>
+      <a href="#speed">Speed</a>
+      <a href="#download">Download</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Run all your bots from one window</h1>
+      <p class="lead">Forge IDE is a free, lightweight code editor for Python and Go on Windows 11. Write a bot, start it, keep dozens more running beside it, and debug the one that misbehaves.</p>
+      <div class="actions">
+        <a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64-setup.exe">Download for Windows</a>
+        <p class="meta">Version <span data-version>0.1.2</span>, <span data-size="setup">4.2 MB</span><br><a href="#download">Other files and what is new</a></p>
+      </div>
+      <p class="elsewhere" hidden>Forge IDE runs on Windows 11 (x64). Open this page on your PC to install it.</p>
+    </div>
+    <button class="shot hero-shot" data-zoom="run" aria-label="Enlarge: bots running in Forge IDE">
+      <img src="img/run-l.webp" srcset="img/run-s.webp 1360w, img/run-l.webp 2400w" sizes="(min-width: 1240px) 1160px, 94vw" width="2400" height="1500" fetchpriority="high"
+        alt="Forge IDE with a Python file open. Below it, four bots are running, each with its time, processor use and memory, beside the live output of one of them.">
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap bots" id="bots">
+    <div>
+      <h2>Every bot has its own line</h2>
+      <p>You see what runs, for how long, and how much processor and memory it takes. Select a bot to read its output or to type an answer.</p>
+      <dl class="plain">
+        <div><dt>Stopping is gentle</dt><dd>A bot gets Ctrl+C first, so it can clean up. If it does not end, it is ended together with everything it started.</dd></div>
+        <div><dt>Your PC stays usable</dt><dd>Bots run with lower priority and share a memory limit. You can change both.</dd></div>
+        <div><dt>Settings stay with the project</dt><dd>Save arguments, variables, an <code>.env</code> file, a time limit, and commands to run before and after.</dd></div>
+      </dl>
+    </div>
+    <img class="runs" src="img/runs.webp" width="1107" height="606" loading="lazy" alt="The list of runs: one backup is done after 0.7 seconds, and four bots are running with 7 to 13 MB of memory each.">
+  </section>
+
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <h2>The rest of the workshop is here too</h2>
+      <div class="viewer">
+        <div class="tabs" role="tablist" aria-label="Tools of Forge IDE">
+          <button role="tab" id="t-code" aria-controls="p-code" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM14 4v4h4"/></svg>Code</button>
+          <button role="tab" id="t-debug" aria-controls="p-debug" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8 10a4 4 0 0 1 8 0v4.5a4 4 0 0 1-8 0zM8 12H4M20 12h-4M8.5 8.5 5.5 6M15.5 8.5l3-2.5M8.5 16l-3 2.5M15.5 16l3 2.5M12 10v8"/></svg>Debug</button>
+          <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9.5 4h5M10.5 4v6L5.5 18.5A1 1 0 0 0 6.4 20h11.2a1 1 0 0 0 .9-1.5L13.5 10V4M8 15h8"/></svg>Test</button>
+          <button role="tab" id="t-git" aria-controls="p-git" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 8.5v7M7 4a2.2 2.2 0 1 0 0 4.5A2.2 2.2 0 0 0 7 4zM7 15.5A2.2 2.2 0 1 0 7 20a2.2 2.2 0 0 0 0-4.5zM17 6a2.2 2.2 0 1 0 0 4.5A2.2 2.2 0 0 0 17 6zM17 10.5c0 4-4 3.5-8.5 5.5"/></svg>Git</button>
+          <button role="tab" id="t-theme" aria-controls="p-theme" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 4v16M15 5v14M18 7v10"/></svg>Themes</button>
+        </div>
+
+        <div role="tabpanel" id="p-code" aria-labelledby="t-code">
+          <p>Completion, problems, renaming and quick fixes for Python and Go, from Pyright, Ruff and gopls. Forge IDE offers to install them when you need them.</p>
+          <button class="shot" data-zoom="code" aria-label="Enlarge: completion"><img src="img/code-l.webp" srcset="img/code-s.webp 1360w, img/code-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Completion after typing a dot, listing the fields of a Python class with their types."></button>
+        </div>
+        <div role="tabpanel" id="p-debug" aria-labelledby="t-debug" hidden>
+          <p>Stop on a line, or only when a condition is true. Look at variables, watch an expression, and step on. It works the same for Python and Go.</p>
+          <button class="shot" data-zoom="debug" aria-label="Enlarge: debugger"><img src="img/debug-l.webp" srcset="img/debug-s.webp 1360w, img/debug-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="A Python program stopped at a breakpoint, with its variables, a watched expression and the call stack."></button>
+        </div>
+        <div role="tabpanel" id="p-tests" aria-labelledby="t-tests" hidden>
+          <p>Tests written for pytest, unittest and go test are found by themselves. A failure is explained next to its name, and you can run only the failed ones again.</p>
+          <button class="shot" data-zoom="tests" aria-label="Enlarge: tests"><img src="img/tests-l.webp" srcset="img/tests-s.webp 1360w, img/tests-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="A list of tests, three passed and one failed, with the reason of the failure and the output of pytest."></button>
+        </div>
+        <div role="tabpanel" id="p-git" aria-labelledby="t-git" hidden>
+          <p>Compare, stage and commit, switch branches and read the history. Files you discard go to the Recycle Bin, so a mistake can be undone.</p>
+          <button class="shot" data-zoom="git" aria-label="Enlarge: Git"><img src="img/git-l.webp" srcset="img/git-s.webp 1360w, img/git-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="The last commit and the current version of a file beside each other, with three added lines marked."></button>
+        </div>
+        <div role="tabpanel" id="p-theme" aria-labelledby="t-theme" hidden>
+          <p>Dark or light, as you like. Drag the handle to compare them.</p>
+          <div class="compare shot">
+            <img src="img/dark-l.webp" srcset="img/dark-s.webp 1360w, img/dark-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Forge IDE in its dark theme.">
+            <img class="over" src="img/light-l.webp" srcset="img/light-s.webp 1360w, img/light-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Forge IDE in its light theme.">
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="How much of the dark theme is shown">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap speed" id="speed">
+    <div class="speed-text">
+      <h2>Typing stays quick while everything runs</h2>
+      <p>This is the time from pressing a key until the letter is on the screen. A 60 Hz screen draws a new picture every 16.7 ms, and every key in this test was faster than that.</p>
+    </div>
+    <div class="chart" role="img" aria-label="Typical time from key to screen: nothing running 8.0 ms, 100 bots 9.9 ms, 32 scripts that each want a whole core 10.9 ms, 4 scripts printing without pause 10.4 ms. The slowest key took 16.2 ms.">
+      <div class="row" style="--v:8.0;--w:14.1"><span>Nothing else running</span><i></i><b>8.0 ms</b></div>
+      <div class="row" style="--v:9.9;--w:14.4"><span>100 bots, half Python and half Go</span><i></i><b>9.9 ms</b></div>
+      <div class="row" style="--v:10.4;--w:16.2"><span>4 scripts printing without pause</span><i></i><b>10.4 ms</b></div>
+      <div class="row" style="--v:10.9;--w:14.7"><span>32 scripts that each want a whole core</span><i></i><b>10.9 ms</b></div>
+      <p class="key">The bar is the typical key, and the thin mark the slowest one. The full width is 16.7 ms.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Start until the window is there</dt><dd>0.4 s</dd></div>
+      <div><dt>Memory with a project open</dt><dd>219 MB</dd></div>
+      <div><dt>Finding a file among 100,000</dt><dd>6 ms</dd></div>
+      <div><dt>Size of the installer</dt><dd data-size="setup">4.2 MB</dd></div>
+    </dl>
+    <p class="note">Measured on 1 January 2027 on a Ryzen 7 5700G with 32 GB of memory and Windows 11. The start was a warm one. The memory includes WebView2 and no language tools, which need more: 352 MB with Pyright running. Your PC will give other numbers.</p>
+  </section>
+
+  <section class="wrap vscode" id="vscode">
+    <div>
+      <h2>Your hands already know it</h2>
+      <p>At the first start, Forge IDE offers to take over your settings and shortcuts from VS Code, Cursor, VSCodium or Windsurf. You see every change before it is made. Extensions cannot be taken over.</p>
+    </div>
+    <ul class="keys">
+      <li><span><kbd>Ctrl</kbd><kbd>P</kbd></span>Find a file</li>
+      <li><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></span>Every command</li>
+      <li><span><kbd>Ctrl</kbd><kbd>F5</kbd></span>Run the open file</li>
+      <li><span><kbd>F9</kbd></span>Set a breakpoint</li>
+      <li><span><kbd>Ctrl</kbd><kbd>D</kbd></span>Select the next match</li>
+      <li><span><kbd>Ctrl</kbd><kbd>`</kbd></span>Open the terminal</li>
+    </ul>
+  </section>
+</main>
+
+<section class="download" id="download">
+  <div class="tint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="get">
+      <h2>Download Forge IDE <span data-version>0.1.2</span></h2>
+      <p class="lead">Free for private and commercial work. Published on <time data-date datetime="2027-01-01">1 January 2027</time>, for Windows 11 (x64).</p>
+      <ul class="files">
+        <li><a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64-setup.exe">Download the installer</a><p><b>Right for most people.</b> Needs no administrator and updates with one click. <span data-size="setup">4.2 MB</span></p></li>
+        <li><a class="button quiet" data-file="portable" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64-portable.zip">Download the portable ZIP</a><p>Unpack it and start <code>forge-ide.exe</code>. It does not update itself. <span data-size="portable">5.4 MB</span></p></li>
+        <li><a class="button quiet" data-file="msi" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64.msi">Download the MSI</a><p>For managed computers. Installs for everyone and needs an administrator. <span data-size="msi">5.7 MB</span></p></li>
+      </ul>
+      <div class="before">
+        <h3>Before you install</h3>
+        <p>Windows may show a warning, because the files are not signed with a Windows certificate yet. To check that your download is the published one, compare it with the <a data-file="sums" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/SHA256SUMS.txt">SHA-256 checksums</a>.</p>
+        <p>Python, Go and Git are not included. Forge IDE uses the ones on your PC.</p>
+      </div>
+    </div>
+    <div class="news">
+      <h3>New in <span data-version>0.1.2</span></h3>
+      <ul data-notes>
+        <li><strong>Running in the terminal.</strong> The run button opens the terminal, gives it the keyboard and runs the file there, as VS Code does.</li>
+        <li><strong>Setup from VS Code.</strong> Settings and shortcuts of VS Code, Cursor, VSCodium and Windsurf can be imported.</li>
+        <li><strong>More windows.</strong> Ctrl+Shift+N opens an empty window in the same process.</li>
+        <li><strong>Panels.</strong> Editors and terminals beside each other can be resized. Dragging a panel to its edge hides it.</li>
+        <li><strong>Zoom</strong> of the whole window, full screen with F11, and Auto save as a switch in the File menu.</li>
+      </ul>
+      <p><a data-release href="https://github.com/MRS028/Forge-IDE-Releases/releases/tag/v0.1.2">All changes in this version</a><br><a href="https://github.com/MRS028/Forge-IDE-Releases/releases">Older versions</a></p>
+    </div>
+  </div>
+  <footer class="wrap">
+    <p>Copyright © 2027 Md. Rifat Sheikh. Free to use. Copying, changing or selling Forge IDE is not permitted.</p>
+    <p><a href="https://github.com/MRS028/Forge-IDE-Releases/issues">Report a problem</a> <a href="https://github.com/MRS028/Forge-IDE-Releases">GitHub</a></p>
+  </footer>
+</section>
+
+<dialog class="zoom" aria-label="Screenshot"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><img alt=""></div></dialog>
+<script src="site.js" defer></script>
+</body>
+</html>

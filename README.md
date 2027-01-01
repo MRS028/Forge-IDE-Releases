@@ -4,6 +4,8 @@ A lightweight desktop IDE for Python, Go and automation on Windows 11 (x64). It 
 
 This repository holds the installers only. The source code is not public.
 
+[**See what it looks like**](https://mrs028.github.io/Forge-IDE-Releases/), or read on.
+
 ## Download
 
 Every published version is under [Releases](https://github.com/MRS028/Forge-IDE-Releases/releases).
