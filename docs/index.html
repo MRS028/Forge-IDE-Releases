@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c2229">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=0.1.4">
 </head>
 <body>
 <a class="skip" href="#download">Skip to the download</a>
@@ -38,8 +38,8 @@
       <h1>Run all your bots from one window</h1>
       <p class="lead">Forge IDE is a free, lightweight code editor for Python and Go on Windows 11. Write a bot, start it, keep dozens more running beside it, and debug the one that misbehaves.</p>
       <div class="actions">
-        <a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64-setup.exe">Download for Windows</a>
-        <p class="meta">Version <span data-version>0.1.2</span>, <span data-size="setup">4.2 MB</span><br><a href="#download">Other files and what is new</a></p>
+        <a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64-setup.exe">Download for Windows</a>
+        <p class="meta">Version <span data-version>0.1.4</span>, <span data-size="setup">4.3 MB</span><br><a href="#download">Other files and what is new</a></p>
       </div>
       <p class="elsewhere" hidden>Forge IDE runs on Windows 11 (x64). Open this page on your PC to install it.</p>
     </div>
@@ -57,11 +57,12 @@
       <p>You see what runs, for how long, and how much processor and memory it takes. Select a bot to read its output or to type an answer.</p>
       <dl class="plain">
         <div><dt>Stopping is gentle</dt><dd>A bot gets Ctrl+C first, so it can clean up. If it does not end, it is ended together with everything it started.</dd></div>
+        <div><dt>A crash is not the end</dt><dd>A bot can start again by itself when it fails, after a pause that grows from 1 second to 1 minute.</dd></div>
         <div><dt>Your PC stays usable</dt><dd>Bots run with lower priority and share a memory limit. You can change both.</dd></div>
         <div><dt>Settings stay with the project</dt><dd>Save arguments, variables, an <code>.env</code> file, a time limit, and commands to run before and after.</dd></div>
       </dl>
     </div>
-    <img class="runs" src="img/runs.webp" width="1107" height="606" loading="lazy" alt="The list of runs: one backup is done after 0.7 seconds, and four bots are running with 7 to 13 MB of memory each.">
+    <img class="runs" src="img/runs.webp" width="1107" height="606" loading="lazy" alt="The list of runs: one backup is done, and four bots are running, each with its time, processor use and memory.">
   </section>
 
   <section class="tools" id="tools">
@@ -70,6 +71,7 @@
       <div class="viewer">
         <div class="tabs" role="tablist" aria-label="Tools of Forge IDE">
           <button role="tab" id="t-code" aria-controls="p-code" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM14 4v4h4"/></svg>Code</button>
+          <button role="tab" id="t-terminal" aria-controls="p-terminal" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7.5 9l2.5 2.5L7.5 14M12.5 14.5H16"/></svg>Terminal</button>
           <button role="tab" id="t-debug" aria-controls="p-debug" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8 10a4 4 0 0 1 8 0v4.5a4 4 0 0 1-8 0zM8 12H4M20 12h-4M8.5 8.5 5.5 6M15.5 8.5l3-2.5M8.5 16l-3 2.5M15.5 16l3 2.5M12 10v8"/></svg>Debug</button>
           <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9.5 4h5M10.5 4v6L5.5 18.5A1 1 0 0 0 6.4 20h11.2a1 1 0 0 0 .9-1.5L13.5 10V4M8 15h8"/></svg>Test</button>
           <button role="tab" id="t-git" aria-controls="p-git" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 8.5v7M7 4a2.2 2.2 0 1 0 0 4.5A2.2 2.2 0 0 0 7 4zM7 15.5A2.2 2.2 0 1 0 7 20a2.2 2.2 0 0 0 0-4.5zM17 6a2.2 2.2 0 1 0 0 4.5A2.2 2.2 0 0 0 17 6zM17 10.5c0 4-4 3.5-8.5 5.5"/></svg>Git</button>
@@ -77,8 +79,12 @@
         </div>
 
         <div role="tabpanel" id="p-code" aria-labelledby="t-code">
-          <p>Completion, problems, renaming and quick fixes for Python and Go, from Pyright, Ruff and gopls. Forge IDE offers to install them when you need them.</p>
+          <p>Completion, problems, renaming and quick fixes for Python and Go, from Pyright, Ruff and gopls. Forge IDE offers to install them when you need them. Files and folders have icons, so you find the right one faster.</p>
           <button class="shot" data-zoom="code" aria-label="Enlarge: completion"><img src="img/code-l.webp" srcset="img/code-s.webp 1360w, img/code-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Completion after typing a dot, listing the fields of a Python class with their types."></button>
+        </div>
+        <div role="tabpanel" id="p-terminal" aria-labelledby="t-terminal" hidden>
+          <p>The run button starts the open file here. Split the terminal, search its text, or give it the whole height. You see how much processor and memory your programs take, and the bin ends a terminal with everything that runs in it.</p>
+          <button class="shot" data-zoom="terminal" aria-label="Enlarge: terminal"><img src="img/terminal-l.webp" srcset="img/terminal-s.webp 1360w, img/terminal-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Two terminals beside each other, each running a bot, with their processor use and memory above them."></button>
         </div>
         <div role="tabpanel" id="p-debug" aria-labelledby="t-debug" hidden>
           <p>Stop on a line, or only when a condition is true. Look at variables, watch an expression, and step on. It works the same for Python and Go.</p>
@@ -93,12 +99,26 @@
           <button class="shot" data-zoom="git" aria-label="Enlarge: Git"><img src="img/git-l.webp" srcset="img/git-s.webp 1360w, img/git-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="The last commit and the current version of a file beside each other, with three added lines marked."></button>
         </div>
         <div role="tabpanel" id="p-theme" aria-labelledby="t-theme" hidden>
-          <p>Dark or light, as you like. Drag the handle to compare them.</p>
-          <div class="compare shot">
-            <img src="img/dark-l.webp" srcset="img/dark-s.webp 1360w, img/dark-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Forge IDE in its dark theme.">
-            <img class="over" src="img/light-l.webp" srcset="img/light-s.webp 1360w, img/light-l.webp 2400w" sizes="(min-width: 1240px) 940px, 94vw" width="2400" height="1500" loading="lazy" alt="Forge IDE in its light theme.">
-            <span class="handle" aria-hidden="true"></span>
-            <input type="range" min="0" max="100" value="50" aria-label="How much of the dark theme is shown">
+          <p>Seventeen themes, eleven dark and six light. Pick one to see the whole window in it. Forge IDE can also follow the setting of Windows.</p>
+          <button class="shot" data-zoom="theme-dracula" aria-label="Enlarge: theme"><img class="themed" src="img/theme-dracula-l.webp" width="1880" height="1175" loading="lazy" alt="Forge IDE in the theme Dracula."></button>
+          <div class="themes" role="group" aria-label="Themes">
+            <button data-theme="forge-dark" aria-pressed="false"><i style="background:linear-gradient(135deg,#1c2229 50%,#b8a2e3 50% 75%,#e3b661 75%)"></i>Forge Dark</button>
+            <button data-theme="dark-modern" aria-pressed="false"><i style="background:linear-gradient(135deg,#1f1f1f 50%,#c586c0 50% 75%,#4daafc 75%)"></i>Dark Modern</button>
+            <button data-theme="dark-plus" aria-pressed="false"><i style="background:linear-gradient(135deg,#1e1e1e 50%,#569cd6 50% 75%,#3fa7f5 75%)"></i>Dark+</button>
+            <button data-theme="monokai" aria-pressed="false"><i style="background:linear-gradient(135deg,#272822 50%,#ff5c93 50% 75%,#e6db74 75%)"></i>Monokai</button>
+            <button data-theme="one-dark" aria-pressed="false"><i style="background:linear-gradient(135deg,#282c34 50%,#c678dd 50% 75%,#61afef 75%)"></i>One Dark</button>
+            <button data-theme="dracula" aria-pressed="true"><i style="background:linear-gradient(135deg,#282a36 50%,#ff79c6 50% 75%,#bd93f9 75%)"></i>Dracula</button>
+            <button data-theme="github-dark" aria-pressed="false"><i style="background:linear-gradient(135deg,#0d1117 50%,#ff7b72 50% 75%,#58a6ff 75%)"></i>GitHub Dark</button>
+            <button data-theme="tokyo-night" aria-pressed="false"><i style="background:linear-gradient(135deg,#1a1b26 50%,#bb9af7 50% 75%,#7aa2f7 75%)"></i>Tokyo Night</button>
+            <button data-theme="nord" aria-pressed="false"><i style="background:linear-gradient(135deg,#2e3440 50%,#81a1c1 50% 75%,#88c0d0 75%)"></i>Nord</button>
+            <button data-theme="solarized-dark" aria-pressed="false"><i style="background:linear-gradient(135deg,#002b36 50%,#94a80d 50% 75%,#3b9fe0 75%)"></i>Solarized Dark</button>
+            <button data-theme="high-contrast-dark" aria-pressed="false"><i style="background:linear-gradient(135deg,#000000 50%,#6cb6ff 50% 75%,#ffb454 75%)"></i>High Contrast Dark</button>
+            <button data-theme="forge-light" aria-pressed="false"><i style="background:linear-gradient(135deg,#fbfcfd 50%,#6b3fa0 50% 75%,#8f5f00 75%)"></i>Forge Light</button>
+            <button data-theme="light-modern" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffffff 50%,#9a00c4 50% 75%,#005fb8 75%)"></i>Light Modern</button>
+            <button data-theme="light-plus" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffffff 50%,#0000ff 50% 75%,#0068b5 75%)"></i>Light+</button>
+            <button data-theme="github-light" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffffff 50%,#cf222e 50% 75%,#0969da 75%)"></i>GitHub Light</button>
+            <button data-theme="solarized-light" aria-pressed="false"><i style="background:linear-gradient(135deg,#fdf6e3 50%,#5a6800 50% 75%,#1a6da8 75%)"></i>Solarized Light</button>
+            <button data-theme="high-contrast-light" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffffff 50%,#7a0099 50% 75%,#0f4a85 75%)"></i>High Contrast Light</button>
           </div>
         </div>
       </div>
@@ -121,7 +141,7 @@
       <div><dt>Start until the window is there</dt><dd>0.4 s</dd></div>
       <div><dt>Memory with a project open</dt><dd>219 MB</dd></div>
       <div><dt>Finding a file among 100,000</dt><dd>6 ms</dd></div>
-      <div><dt>Size of the installer</dt><dd data-size="setup">4.2 MB</dd></div>
+      <div><dt>Size of the installer</dt><dd data-size="setup">4.3 MB</dd></div>
     </dl>
     <p class="note">Measured on 1 January 2027 on a Ryzen 7 5700G with 32 GB of memory and Windows 11. The start was a warm one. The memory includes WebView2 and no language tools, which need more: 352 MB with Pyright running. Your PC will give other numbers.</p>
   </section>
@@ -130,6 +150,7 @@
     <div>
       <h2>Your hands already know it</h2>
       <p>At the first start, Forge IDE offers to take over your settings and shortcuts from VS Code, Cursor, VSCodium or Windsurf. You see every change before it is made. Extensions cannot be taken over.</p>
+      <p>Rest the mouse on the maximize button, and Windows 11 offers its window layouts, as in other programs.</p>
     </div>
     <ul class="keys">
       <li><span><kbd>Ctrl</kbd><kbd>P</kbd></span>Find a file</li>
@@ -146,29 +167,28 @@
   <div class="tint" aria-hidden="true"></div>
   <div class="wrap">
     <div class="get">
-      <h2>Download Forge IDE <span data-version>0.1.2</span></h2>
+      <h2>Download Forge IDE <span data-version>0.1.4</span></h2>
       <p class="lead">Free for private and commercial work. Published on <time data-date datetime="2027-01-01">1 January 2027</time>, for Windows 11 (x64).</p>
       <ul class="files">
-        <li><a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64-setup.exe">Download the installer</a><p><b>Right for most people.</b> Needs no administrator and updates with one click. <span data-size="setup">4.2 MB</span></p></li>
-        <li><a class="button quiet" data-file="portable" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64-portable.zip">Download the portable ZIP</a><p>Unpack it and start <code>forge-ide.exe</code>. It does not update itself. <span data-size="portable">5.4 MB</span></p></li>
-        <li><a class="button quiet" data-file="msi" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/Forge-IDE-0.1.2-x64.msi">Download the MSI</a><p>For managed computers. Installs for everyone and needs an administrator. <span data-size="msi">5.7 MB</span></p></li>
+        <li><a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64-setup.exe">Download the installer</a><p><b>Right for most people.</b> Needs no administrator and updates with one click. <span data-size="setup">4.3 MB</span></p></li>
+        <li><a class="button quiet" data-file="portable" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64-portable.zip">Download the portable ZIP</a><p>Unpack it and start <code>forge-ide.exe</code>. It does not update itself. <span data-size="portable">5.5 MB</span></p></li>
+        <li><a class="button quiet" data-file="msi" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64.msi">Download the MSI</a><p>For managed computers. Installs for everyone and needs an administrator. <span data-size="msi">5.7 MB</span></p></li>
       </ul>
       <div class="before">
         <h3>Before you install</h3>
-        <p>Windows may show a warning, because the files are not signed with a Windows certificate yet. To check that your download is the published one, compare it with the <a data-file="sums" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.2/SHA256SUMS.txt">SHA-256 checksums</a>.</p>
+        <p>Windows may show a warning, because the files are not signed with a Windows certificate yet. To check that your download is the published one, compare it with the <a data-file="sums" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/SHA256SUMS.txt">SHA-256 checksums</a>.</p>
         <p>Python, Go and Git are not included. Forge IDE uses the ones on your PC.</p>
       </div>
     </div>
     <div class="news">
-      <h3>New in <span data-version>0.1.2</span></h3>
+      <h3>New in <span data-version>0.1.4</span></h3>
       <ul data-notes>
-        <li><strong>Running in the terminal.</strong> The run button opens the terminal, gives it the keyboard and runs the file there, as VS Code does.</li>
-        <li><strong>Setup from VS Code.</strong> Settings and shortcuts of VS Code, Cursor, VSCodium and Windsurf can be imported.</li>
-        <li><strong>More windows.</strong> Ctrl+Shift+N opens an empty window in the same process.</li>
-        <li><strong>Panels.</strong> Editors and terminals beside each other can be resized. Dragging a panel to its edge hides it.</li>
-        <li><strong>Zoom</strong> of the whole window, full screen with F11, and Auto save as a switch in the File menu.</li>
+        <li><strong>Window layouts of Windows 11.</strong> Resting the mouse on the maximize button offers them, as in other programs.</li>
+        <li><strong>Delete a terminal.</strong> The bin beside the close button of the panel deletes the terminal and ends every program in it at once.</li>
+        <li><strong>Icons for files and folders</strong> by what they are, in the explorer, on tabs, in the search and when finding a file.</li>
+        <li><strong>A quieter side bar.</strong> Problems, Output and Performance are only tabs of the panel now.</li>
       </ul>
-      <p><a data-release href="https://github.com/MRS028/Forge-IDE-Releases/releases/tag/v0.1.2">All changes in this version</a><br><a href="https://github.com/MRS028/Forge-IDE-Releases/releases">Older versions</a></p>
+      <p><a data-release href="https://github.com/MRS028/Forge-IDE-Releases/releases/tag/v0.1.4">All changes in this version</a><br><a href="https://github.com/MRS028/Forge-IDE-Releases/releases">Older versions</a></p>
     </div>
   </div>
   <footer class="wrap">
@@ -178,6 +198,6 @@
 </section>
 
 <dialog class="zoom" aria-label="Screenshot"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><img alt=""></div></dialog>
-<script src="site.js" defer></script>
+<script src="site.js?v=0.1.4" defer></script>
 </body>
 </html>

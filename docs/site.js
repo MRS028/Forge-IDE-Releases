@@ -82,9 +82,21 @@ tabs.forEach((tab, i) => {
   });
 });
 
-/* Dark and light beside each other */
-const compare = $('.compare');
-$('input', compare).addEventListener('input', (e) => compare.style.setProperty('--at', `${e.target.value}%`));
+/* Themes: the old picture stays until the new one is there. */
+const themed = $('.themed');
+const themes = $$('[data-theme]');
+themes.forEach((b) =>
+  b.addEventListener('click', async () => {
+    themes.forEach((t) => t.setAttribute('aria-pressed', t === b));
+    const next = new Image();
+    next.src = `img/theme-${b.dataset.theme}-l.webp`;
+    await next.decode().catch(() => {});
+    if (b.getAttribute('aria-pressed') !== 'true') return;
+    themed.src = next.src;
+    themed.alt = `Forge IDE in the theme ${b.textContent}.`;
+    themed.parentElement.dataset.zoom = `theme-${b.dataset.theme}`;
+  }),
+);
 
 /* Enlarged screenshots */
 const zoom = $('.zoom');
