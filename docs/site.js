@@ -3,7 +3,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* The newest release. The page already names one, so it also works when GitHub cannot be asked. */
+/* The page is published with the newest release in it, by .github/workflows/site.yml. This only helps in the
+   minutes before that. GitHub answers 60 times an hour for one internet address, so it must never be needed. */
 const KINDS = { setup: /-setup\.exe$/, msi: /\.msi$/, portable: /-portable\.zip$/, sums: /^SHA256SUMS\.txt$/ };
 
 async function latest() {
@@ -35,6 +36,8 @@ function inline(text) {
 }
 
 function show(r) {
+  const day = $('[data-date]');
+  if (!(Date.parse(r.date) > Date.parse(day.dateTime))) return;
   const files = Object.entries(KINDS).map(([kind, name]) => [kind, r.files.find((f) => name.test(f.name))]);
   // Until all files of a new version are there, the page keeps the one it names.
   if (files.some(([, file]) => !file)) return;
@@ -43,9 +46,8 @@ function show(r) {
     $$(`[data-size="${kind}"]`).forEach((el) => (el.textContent = `${(file.size / 1e6).toFixed(1)} MB`));
   }
   $$('[data-version]').forEach((el) => (el.textContent = r.tag.replace(/^v/, '')));
-  const day = $('[data-date]');
   day.dateTime = r.date;
-  day.textContent = new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  day.textContent = new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   $('[data-release]').href = r.page;
   const notes = r.notes.split(/\r?\n/).filter((l) => /^[-*] /.test(l)).slice(0, 5);
   if (notes.length) {

@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c2229">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=0.1.4">
+<link rel="stylesheet" href="site.css?v=v0.1.6">
 </head>
 <body>
 <a class="skip" href="#download">Skip to the download</a>
@@ -38,8 +38,8 @@
       <h1>Run all your bots from one window</h1>
       <p class="lead">Forge IDE is a free, lightweight code editor for Python and Go on Windows 11. Write a bot, start it, keep dozens more running beside it, and debug the one that misbehaves.</p>
       <div class="actions">
-        <a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64-setup.exe">Download for Windows</a>
-        <p class="meta">Version <span data-version>0.1.4</span>, <span data-size="setup">4.3 MB</span><br><a href="#download">Other files and what is new</a></p>
+        <a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.6/Forge-IDE-0.1.6-x64-setup.exe">Download for Windows</a>
+        <p class="meta">Version <span data-version>0.1.6</span>, <span data-size="setup">4.4 MB</span><br><a href="#download">Other files and what is new</a></p>
       </div>
       <p class="elsewhere" hidden>Forge IDE runs on Windows 11 (x64). Open this page on your PC to install it.</p>
     </div>
@@ -141,9 +141,25 @@
       <div><dt>Start until the window is there</dt><dd>0.4 s</dd></div>
       <div><dt>Memory with a project open</dt><dd>219 MB</dd></div>
       <div><dt>Finding a file among 100,000</dt><dd>6 ms</dd></div>
-      <div><dt>Size of the installer</dt><dd data-size="setup">4.3 MB</dd></div>
+      <div><dt>Size of the installer</dt><dd data-size="setup">4.4 MB</dd></div>
     </dl>
     <p class="note">Measured on 1 January 2027 on a Ryzen 7 5700G with 32 GB of memory and Windows 11. The start was a warm one. The memory includes WebView2 and no language tools, which need more: 352 MB with Pyright running. Your PC will give other numbers.</p>
+  </section>
+
+  <section class="wrap windows" id="windows">
+    <div>
+      <h2>Every project gets its own window, back where you left it</h2>
+      <p>Each window remembers its place, size and screen, and its tabs. Arrange your projects once. When you exit, they all come back at the next start.</p>
+      <p>A window can also be small. What does not fit moves behind a &ldquo;&hellip;&rdquo; button, and nothing gets lost.</p>
+    </div>
+    <div class="commands">
+      <p>Open them from any terminal or batch file:</p>
+      <dl>
+        <div><dt>forge .</dt><dd>The folder you are in</dd></div>
+        <div><dt>forge bot.py</dt><dd>A file, with its folder</dd></div>
+        <div><dt>forge "D:\Bots\one" "D:\Bots\two"</dt><dd>Several folders, a window for each</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="wrap vscode" id="vscode">
@@ -167,28 +183,28 @@
   <div class="tint" aria-hidden="true"></div>
   <div class="wrap">
     <div class="get">
-      <h2>Download Forge IDE <span data-version>0.1.4</span></h2>
-      <p class="lead">Free for private and commercial work. Published on <time data-date datetime="2027-01-01">1 January 2027</time>, for Windows 11 (x64).</p>
+      <h2>Download Forge IDE <span data-version>0.1.6</span></h2>
+      <p class="lead">Free for private and commercial work. Published on <time data-date datetime="2027-01-01T20:25:57Z">1 January 2027</time>, for Windows 11 (x64).</p>
       <ul class="files">
-        <li><a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64-setup.exe">Download the installer</a><p><b>Right for most people.</b> Needs no administrator and updates with one click. <span data-size="setup">4.3 MB</span></p></li>
-        <li><a class="button quiet" data-file="portable" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64-portable.zip">Download the portable ZIP</a><p>Unpack it and start <code>forge-ide.exe</code>. It does not update itself. <span data-size="portable">5.5 MB</span></p></li>
-        <li><a class="button quiet" data-file="msi" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/Forge-IDE-0.1.4-x64.msi">Download the MSI</a><p>For managed computers. Installs for everyone and needs an administrator. <span data-size="msi">5.7 MB</span></p></li>
+        <li><a class="button" data-file="setup" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.6/Forge-IDE-0.1.6-x64-setup.exe">Download the installer</a><p><b>Right for most people.</b> Needs no administrator and updates with one click. <span data-size="setup">4.4 MB</span></p></li>
+        <li><a class="button quiet" data-file="portable" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.6/Forge-IDE-0.1.6-x64-portable.zip">Download the portable ZIP</a><p>Unpack it and start <code>forge-ide.exe</code>. It does not update itself. <span data-size="portable">5.6 MB</span></p></li>
+        <li><a class="button quiet" data-file="msi" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.6/Forge-IDE-0.1.6-x64.msi">Download the MSI</a><p>For managed computers. Installs for everyone and needs an administrator. <span data-size="msi">5.9 MB</span></p></li>
       </ul>
       <div class="before">
         <h3>Before you install</h3>
-        <p>Windows may show a warning, because the files are not signed with a Windows certificate yet. To check that your download is the published one, compare it with the <a data-file="sums" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.4/SHA256SUMS.txt">SHA-256 checksums</a>.</p>
+        <p>Windows may show a warning, because the files are not signed with a Windows certificate yet. To check that your download is the published one, compare it with the <a data-file="sums" href="https://github.com/MRS028/Forge-IDE-Releases/releases/download/v0.1.6/SHA256SUMS.txt">SHA-256 checksums</a>.</p>
         <p>Python, Go and Git are not included. Forge IDE uses the ones on your PC.</p>
       </div>
     </div>
     <div class="news">
-      <h3>New in <span data-version>0.1.4</span></h3>
+      <h3>New in <span data-version>0.1.6</span></h3>
       <ul data-notes>
-        <li><strong>Window layouts of Windows 11.</strong> Resting the mouse on the maximize button offers them, as in other programs.</li>
-        <li><strong>Delete a terminal.</strong> The bin beside the close button of the panel deletes the terminal and ends every program in it at once.</li>
-        <li><strong>Icons for files and folders</strong> by what they are, in the explorer, on tabs, in the search and when finding a file.</li>
-        <li><strong>A quieter side bar.</strong> Problems, Output and Performance are only tabs of the panel now.</li>
+        <li><strong>Windows come back where they were.</strong> Each folder remembers the place, size and screen of its window, whether it was maximized, and its tabs and split editors. That also holds for folders opened with <code>forge</code>, for example from a batch file.</li>
+        <li><strong>All windows come back at the start</strong>, if they were open at the end, closed one right after the other, or closed with &quot;Exit&quot; in the File menu. &quot;Open all windows again&quot; in the settings turns it off. When Forge IDE is started for a folder, only that folder opens.</li>
+        <li>If a screen is gone, its windows open on one that is there.</li>
+        <li><strong>The icon of a pinned Forge IDE</strong> stays after an update. The MSI left pins on the taskbar with an empty document instead. Forge IDE repairs such a pin when it starts.</li>
       </ul>
-      <p><a data-release href="https://github.com/MRS028/Forge-IDE-Releases/releases/tag/v0.1.4">All changes in this version</a><br><a href="https://github.com/MRS028/Forge-IDE-Releases/releases">Older versions</a></p>
+      <p><a data-release href="https://github.com/MRS028/Forge-IDE-Releases/releases/tag/v0.1.6">All changes in this version</a><br><a href="https://github.com/MRS028/Forge-IDE-Releases/releases">Older versions</a></p>
     </div>
   </div>
   <footer class="wrap">
@@ -198,6 +214,6 @@
 </section>
 
 <dialog class="zoom" aria-label="Screenshot"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><img alt=""></div></dialog>
-<script src="site.js?v=0.1.4" defer></script>
+<script src="site.js?v=v0.1.6" defer></script>
 </body>
 </html>

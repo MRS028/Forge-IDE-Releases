@@ -37,7 +37,7 @@ h1 { font-size: clamp(2.6rem, 6.6vw, 5rem); line-height: 1; }
 h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.08; }
 h3 { font: 600 1.3rem/1.25 var(--sign); }
 h2 + p { margin-top: 18px; }
-.vscode p + p { margin-top: 14px; }
+.vscode p + p, .windows p + p { margin-top: 14px; }
 p { max-width: 62ch; text-wrap: pretty; }
 
 /* Hero */
@@ -103,6 +103,12 @@ main > section { padding-block: clamp(72px, 10vw, 128px); }
 .facts dt { color: var(--quiet); max-width: 22ch; line-height: 1.4; }
 .note { grid-column: 1 / -1; margin-top: -20px; max-width: 78ch; }
 
+/* Windows and the command */
+main > .windows { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 72px; align-items: center; padding-top: 0; }
+.commands { padding: 30px 34px 34px; border-radius: 8px; background: var(--slate); color: #b4c0ca; }
+.commands dl { display: grid; gap: 18px; margin-top: 20px; }
+.commands dt { font: 400 1.15rem/1.4 var(--code); color: var(--straw); overflow-wrap: anywhere; }
+
 /* VS Code */
 main > .vscode { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 72px; padding-top: 0; }
 .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-content: start; }
@@ -132,7 +138,7 @@ footer a { margin-right: 20px; }
 .shut { position: fixed; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 6px; background: var(--straw); color: #20160a; cursor: pointer; }
 
 @media (max-width: 900px) {
-  .bots, .speed, main > .vscode, .download > .wrap:not(footer) { grid-template-columns: minmax(0, 1fr); }
+  .bots, .speed, main > .windows, main > .vscode, .download > .wrap:not(footer) { grid-template-columns: minmax(0, 1fr); }
   .speed { gap: 40px; }
   .facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .note { margin-top: 0; }
